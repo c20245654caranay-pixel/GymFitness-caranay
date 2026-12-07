@@ -44,7 +44,10 @@ class TrainingSessionController extends Controller
     {
         return Inertia::render('gym/sessions/form', [
             'session' => null,
-            'members' => Member::query()->with('membershipPlan')->orderBy('name')->get(['id', 'name', 'membership_plan_id']),
+            'members' => Member::query()
+                ->with('membershipPlan:id,name,is_active')
+                ->orderBy('name')
+                ->get(['id', 'member_code', 'name', 'membership_plan_id']),
             'trainers' => Trainer::query()->where('is_active', true)->orderBy('name')->get(['id', 'name', 'specialization']),
         ]);
     }
@@ -63,8 +66,8 @@ class TrainingSessionController extends Controller
             ->findOrFail($id),
 
         'members' => Member::query()
-            ->select(['id', 'name', 'membership_plan_id'])
-            ->with('membershipPlan:id,name')
+            ->select(['id', 'member_code', 'name', 'membership_plan_id'])
+            ->with('membershipPlan:id,name,is_active')
             ->orderBy('name')
             ->get(),
 

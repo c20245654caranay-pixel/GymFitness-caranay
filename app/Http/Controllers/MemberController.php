@@ -40,7 +40,10 @@ class MemberController extends Controller
     {
         return Inertia::render('gym/members/form', [
             'member' => null,
-            'membershipPlans' => MembershipPlan::query()->where('is_active', true)->orderBy('name')->get(['id', 'name']), //NEED FURTHER OPTIMIZATION
+            'membershipPlans' => MembershipPlan::query()
+                ->where('is_active', true)
+                ->orderBy('name')
+                ->get(['id', 'name', 'monthly_fee', 'duration_months']),
         ]);
     }
 public function show(int $id): Response
@@ -88,7 +91,7 @@ public function show(int $id): Response
             ->findOrFail($id),
 
         'membershipPlans' => MembershipPlan::query()
-            ->select(['id', 'name'])
+        ->select(['id', 'name', 'monthly_fee', 'duration_months', 'is_active'])
             ->orderBy('name')
             ->get(),
     ]);

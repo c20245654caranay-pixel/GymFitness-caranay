@@ -5,6 +5,7 @@ import type { FormEvent } from 'react';
 
 type MemberOption = {
     id: number;
+    member_code: string;
     name: string;
     membership_plan: { name: string; is_active: boolean };
 };
@@ -31,13 +32,21 @@ export default function SessionForm({
     members: MemberOption[];
     trainers: TrainerOption[];
 }) {
+    const today = new Date();
+    const defaultDate = [
+        today.getFullYear(),
+        String(today.getMonth() + 1).padStart(2, '0'),
+        String(today.getDate()).padStart(2, '0'),
+    ].join('-');
+    const defaultTime = `${String(today.getHours()).padStart(2, '0')}:00`;
+
     const form = useForm({
-        member_id: session ? String(session.member_id) : '',
-        trainer_id: session ? String(session.trainer_id) : '',
-        session_date: session?.session_date.slice(0, 10) ?? '',
-        session_time: session?.session_time.slice(0, 5) ?? '',
+        member_id: session ? String(session.member_id) : String(members[0]?.id ?? ''),
+        trainer_id: session ? String(session.trainer_id) : String(trainers[0]?.id ?? ''),
+        session_date: session?.session_date.slice(0, 10) ?? defaultDate,
+        session_time: session?.session_time.slice(0, 5) ?? defaultTime,
         duration_hours: session?.duration_hours ?? '1',
-        session_fee: session?.session_fee ?? '',
+        session_fee: session?.session_fee ?? '0',
         status: session?.status ?? 'pending',
     });
 
@@ -60,34 +69,52 @@ export default function SessionForm({
                 </header>
                 <form className="space-y-4 rounded-lg border p-6" onSubmit={submit}>
                     <label className="block text-sm font-medium">
-                        Member
-                        <select className={fieldClass} value={form.data.member_id} onChange={(event) => form.setData('member_id', event.target.value)}>
+                        <span className="flex items-center justify-between">
+                            <span>Member</span>
+                            <Link className="text-xs font-semibold text-primary underline underline-offset-4" href={route('members.create')}>
+                                + Add member
+                            </Link>
+                        </span>
+                        <select required className={fieldClass} value={form.data.member_id} onChange={(event) => form.setData('member_id', event.target.value)}>
                             <option value="">Select a member</option>
                             {members.map((member) => (
                                 <option key={member.id} value={member.id}>
-                                    {member.name} — {member.membership_plan.name}{member.membership_plan.is_active ? '' : ' (inactive plan)'}
+                                    {member.name} ({member.member_code}) — {member.membership_plan.name}{member.membership_plan.is_active ? '' : ' (inactive plan)'}
                                 </option>
                             ))}
                         </select>
                         {form.errors.member_id && <span className="text-sm text-destructive">{form.errors.member_id}</span>}
+                        {members.length === 0 && (
+                            <Link className="mt-2 block text-sm font-medium text-primary underline" href={route('members.create')}>
+                                Add a member first
+                            </Link>
+                        )}
                     </label>
                     <label className="block text-sm font-medium">
-                        Trainer
-                        <select className={fieldClass} value={form.data.trainer_id} onChange={(event) => form.setData('trainer_id', event.target.value)}>
+                        <span className="flex items-center justify-between">
+                            <span>Trainer</span>
+                            <Link className="text-xs font-semibold text-primary underline underline-offset-4" href={route('trainers.create')}>
+                                + Add trainer
+                            </Link>
+                        </span>
+                        <select required className={fieldClass} value={form.data.trainer_id} onChange={(event) => form.setData('trainer_id', event.target.value)}>
                             <option value="">Select a trainer</option>
                             {trainers.map((trainer) => <option key={trainer.id} value={trainer.id}>{trainer.name} — {trainer.specialization}</option>)}
                         </select>
                         {form.errors.trainer_id && <span className="text-sm text-destructive">{form.errors.trainer_id}</span>}
+                        {trainers.length === 0 && (
+                            <span className="mt-2 block text-sm text-muted-foreground">No active trainers are available.</span>
+                        )}
                     </label>
                     <div className="grid gap-4 sm:grid-cols-2">
                         <label className="block text-sm font-medium">
                             Date
-                            <input className={fieldClass} type="date" value={form.data.session_date} onChange={(event) => form.setData('session_date', event.target.value)} />
+                            <input required className={fieldClass} type="date" value={form.data.session_date} onChange={(event) => form.setData('session_date', event.target.value)} />
                             {form.errors.session_date && <span className="text-sm text-destructive">{form.errors.session_date}</span>}
                         </label>
                         <label className="block text-sm font-medium">
                             Start time
-                            <input className={fieldClass} type="time" value={form.data.session_time} onChange={(event) => form.setData('session_time', event.target.value)} />
+                            <input required className={fieldClass} type="time" value={form.data.session_time} onChange={(event) => form.setData('session_time', event.target.value)} />
                             {form.errors.session_time && <span className="text-sm text-destructive">{form.errors.session_time}</span>}
                         </label>
                     </div>

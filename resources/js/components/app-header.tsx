@@ -11,7 +11,7 @@ import { useInitials } from '@/hooks/use-initials';
 import { cn } from '@/lib/utils';
 import { type BreadcrumbItem, type NavItem, type SharedData } from '@/types';
 import { Link, usePage } from '@inertiajs/react';
-import { CalendarDays, LayoutGrid, Menu, Search, Users } from 'lucide-react';
+import { BadgeDollarSign, CalendarDays, LayoutGrid, Menu, Search, UserRound, Users } from 'lucide-react';
 import AppLogo from './app-logo';
 import AppLogoIcon from './app-logo-icon';
 
@@ -33,6 +33,16 @@ const rightNavItems: NavItem[] = [
         title: 'Training sessions',
         url: '/training-sessions',
         icon: CalendarDays,
+    },
+    {
+        title: 'Trainers',
+        url: '/trainers',
+        icon: UserRound,
+    },
+    {
+        title: 'Membership plans',
+        url: '/membership-plans',
+        icon: BadgeDollarSign,
     },
 ];
 

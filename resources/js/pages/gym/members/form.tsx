@@ -1,9 +1,11 @@
 import { Button } from '@/components/ui/button';
+import { Label } from '@/components/ui/label';
 import AppLayout from '@/layouts/app-layout';
+import { formatPhp } from '@/lib/currency';
 import { Head, Link, useForm } from '@inertiajs/react';
 import type { FormEvent } from 'react';
 
-type Plan = { id: number; name: string };
+type Plan = { id: number; name: string; monthly_fee: string; duration_months: number; is_active?: boolean };
 type Member = {
     id: number;
     member_code: string;
@@ -21,7 +23,7 @@ export default function MemberForm({ member, membershipPlans }: { member: Member
         name: member?.name ?? '',
         email: member?.email ?? '',
         phone: member?.phone ?? '',
-        membership_plan_id: member ? String(member.membership_plan_id) : '',
+        membership_plan_id: member ? String(member.membership_plan_id) : String(membershipPlans[0]?.id ?? ''),
     });
 
     function submit(event: FormEvent) {
@@ -62,14 +64,41 @@ export default function MemberForm({ member, membershipPlans }: { member: Member
                         <input className={fieldClass} value={form.data.phone} onChange={(event) => form.setData('phone', event.target.value)} />
                         {form.errors.phone && <span className="text-sm text-destructive">{form.errors.phone}</span>}
                     </label>
-                    <label className="block text-sm font-medium">
-                        Membership plan
-                        <select className={fieldClass} value={form.data.membership_plan_id} onChange={(event) => form.setData('membership_plan_id', event.target.value)}>
+                    <div className="block text-sm font-medium">
+                        <div className="flex items-center justify-between">
+                            <Label htmlFor="membership_plan_id">Membership plan</Label>
+                            <Link
+                                className="text-xs font-semibold text-primary underline underline-offset-4"
+                                href={route('membership-plans.create')}
+                            >
+                                + Add new plan
+                            </Link>
+                        </div>
+                        <select
+                            id="membership_plan_id"
+                            className={fieldClass}
+                            required
+                            value={form.data.membership_plan_id}
+                            onChange={(event) => form.setData('membership_plan_id', event.target.value)}
+                        >
                             <option value="">Select a plan</option>
-                            {membershipPlans.map((plan) => <option key={plan.id} value={plan.id}>{plan.name}</option>)}
+                            {membershipPlans.map((plan) => (
+                                <option key={plan.id} value={plan.id}>
+                                    {plan.name} - {formatPhp(plan.monthly_fee)} / month - {plan.duration_months} {plan.duration_months === 1 ? 'month' : 'months'}
+                                    {plan.is_active === false ? ' (inactive)' : ''}
+                                </option>
+                            ))}
                         </select>
                         {form.errors.membership_plan_id && <span className="text-sm text-destructive">{form.errors.membership_plan_id}</span>}
-                    </label>
+                        {membershipPlans.length === 0 && (
+                            <span className="mt-2 block text-sm text-muted-foreground">
+                                No active plans are available.{' '}
+                                <Link className="font-medium text-primary underline" href={route('membership-plans.create')}>
+                                    Add a membership plan
+                                </Link>
+                            </span>
+                        )}
+                    </div>
                     <div className="flex justify-end gap-2">
                         <Button asChild variant="outline"><Link href={route('members.index')}>Cancel</Link></Button>
                         <Button disabled={form.processing} type="submit">{form.processing ? 'Saving…' : 'Save member'}</Button>
