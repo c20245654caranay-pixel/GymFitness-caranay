@@ -2,7 +2,7 @@ import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { AppLayout } from '@/layouts/app-layout';
+import AppLayout from '@/layouts/app-layout';
 import { formatPhp } from '@/lib/currency';
 import { type BreadcrumbItem } from '@/types';
 import { Head, Link } from '@inertiajs/react';
@@ -42,7 +42,7 @@ type UpcomingSession = {
     trainer: { id: number; name: string; specialization: string };
 };
 
-const breadcrumbs: BreadcrumbItem[] = [{ title: 'Dashboard', href: route('dashboard') }];
+const breadcrumbs: BreadcrumbItem[] = [{ title: 'GymFitness', href: route('dashboard') }];
 
 const statusStyles: Record<string, string> = {
     pending: 'border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-400',
@@ -105,11 +105,11 @@ export default function Dashboard({
 
     return (
         <AppLayout breadcrumbs={breadcrumbs}>
-            <Head title="Gym dashboard" />
+            <Head title="GymFitness" />
             <main className="space-y-6 p-4 md:p-8">
                 <header className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                     <div className="space-y-1">
-                        <h1 className="text-2xl font-semibold tracking-tight">Dashboard</h1>
+                        <h1 className="text-2xl font-semibold tracking-tight">GymFitness Dashboard</h1>
                         <p className="text-muted-foreground text-sm">Your gym at a glance. Here&apos;s what&apos;s happening today.</p>
                     </div>
                     <div className="flex flex-col gap-3 sm:items-end">
@@ -125,6 +125,32 @@ export default function Dashboard({
                         </Button>
                     </div>
                 </header>
+
+                <section
+                    aria-label="GymFitness"
+                    className="relative isolate overflow-hidden rounded-2xl bg-gradient-to-br from-slate-950 via-slate-900 to-slate-800 px-6 py-8 text-white shadow-sm sm:px-8 sm:py-10"
+                >
+                    <img
+                        src="/gymfitness-banner.svg"
+                        alt=""
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-y-0 right-0 h-full w-[62%] object-contain object-right opacity-90"
+                    />
+                    <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/80 to-transparent" />
+                    <div className="relative max-w-xl space-y-4">
+                        <div className="text-xs font-semibold tracking-[0.2em] text-sky-300 uppercase">GymFitness management</div>
+                        <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">Make every session count.</h2>
+                        <p className="max-w-md text-sm leading-6 text-slate-300">
+                            Keep your members connected, your training on track, and your gym moving forward.
+                        </p>
+                        <Button asChild className="bg-amber-400 font-semibold text-slate-950 hover:bg-amber-300">
+                            <Link href={route('members.index')}>
+                                Manage members
+                                <ArrowRight aria-hidden="true" className="size-4" />
+                            </Link>
+                        </Button>
+                    </div>
+                </section>
 
                 <section aria-label="Gym overview" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
                     <MetricCard title="Total members" value={String(stats.members)} detail={`${stats.activeMembers} on active plans`} icon={Users} />

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="500" viewBox="0 0 1000 500" fill="none">
+  <title>GymFitness training illustration</title>
+  <desc>A stylized athlete lifting a barbell in front of a bright blue circle.</desc>
+  <defs>
+    <linearGradient id="glow" x1="555" y1="45" x2="915" y2="455" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#38BDF8" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#2563EB" stop-opacity=".08"/>
+    </linearGradient>
+    <linearGradient id="barbell" x1="490" y1="145" x2="981" y2="145" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FDE68A"/>
+      <stop offset="1" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+  <circle cx="760" cy="250" r="220" fill="url(#glow)"/>
+  <circle cx="760" cy="250" r="182" stroke="#BAE6FD" stroke-opacity=".14" stroke-width="2"/>
+  <path d="M583 424C647 394 843 394 925 424" stroke="#38BDF8" stroke-opacity=".22" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="751" cy="435" rx="120" ry="20" fill="#020617" fill-opacity=".32"/>
+  <path d="M479 145H982" stroke="#07111D" stroke-width="31" stroke-linecap="round"/>
+  <path d="M489 137H972" stroke="url(#barbell)" stroke-width="17" stroke-linecap="round"/>
+  <rect x="454" y="95" width="31" height="100" rx="11" fill="#38BDF8"/>
+  <rect x="430" y="110" width="24" height="70" rx="9" fill="#BAE6FD"/>
+  <rect x="976" y="95" width="31" height="100" rx="11" fill="#38BDF8"/>
+  <rect x="1007" y="110" width="24" height="70" rx="9" fill="#BAE6FD"/>
+  <path d="M670 270L633 174C628 161 636 147 649 144C661 141 673 149 677 161L716 247L670 270Z" fill="#F8FAFC"/>
+  <path d="M830 270L867 174C872 161 864 147 851 144C839 141 827 149 823 161L784 247L830 270Z" fill="#F8FAFC"/>
+  <path d="M633 160L620 145C612 136 615 121 625 116C635 111 647 115 652 125L666 150L633 160Z" fill="#FBBF24"/>
+  <path d="M867 160L880 145C888 136 885 121 875 116C865 111 853 115 848 125L834 150L867 160Z" fill="#FBBF24"/>
+  <path d="M683 251C683 226 703 207 728 207H774C799 207 819 226 819 251V345H683V251Z" fill="#F8FAFC"/>
+  <path d="M712 218C708 201 711 178 720 164C727 153 739 147 752 149C775 152 788 173 784 197L779 219L748 232L712 218Z" fill="#FBBF24"/>
+  <path d="M686 331H747L728 420H670L686 331Z" fill="#38BDF8"/>
+  <path d="M755 331H816L837 420H779L755 331Z" fill="#38BDF8"/>
+  <path d="M675 411H729L718 438H655C649 438 646 432 650 427L659 416L675 411Z" fill="#F8FAFC"/>
+  <path d="M780 411H834L850 416L859 427C863 432 860 438 854 438H791L780 411Z" fill="#F8FAFC"/>
+  <path d="M596 91L602 107L618 113L602 119L596 135L590 119L574 113L590 107L596 91Z" fill="#FBBF24" fill-opacity=".9"/>
+  <path d="M905 251L909 262L920 266L909 270L905 281L901 270L890 266L901 262L905 251Z" fill="#BAE6FD" fill-opacity=".8"/>
+</svg>
