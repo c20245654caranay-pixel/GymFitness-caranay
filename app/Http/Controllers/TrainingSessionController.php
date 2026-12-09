@@ -17,28 +17,28 @@ class TrainingSessionController extends Controller
     public function __construct(private readonly GymService $gymService) {}
 
     public function index(): Response
-{
-    return Inertia::render('gym/sessions/index', [
-        'sessions' => TrainingSession::query()
-            ->select([
-                'id',
-                'member_id',
-                'trainer_id',
-                'session_date',
-                'session_time',
-                'status',
-            ])
-            ->with([
-                'member:id,name,membership_plan_id',
-                'member.membershipPlan:id,name',
-                'trainer:id,name,specialization',
-                'payments:id,training_session_id,amount,status',
-            ])
-            ->orderByDesc('session_date')
-            ->orderByDesc('session_time')
-            ->paginate(15),
-    ]);
-}
+    {
+        return Inertia::render('gym/sessions/index', [
+            'sessions' => TrainingSession::query()
+                ->select([
+                    'id',
+                    'member_id',
+                    'trainer_id',
+                    'session_date',
+                    'session_time',
+                    'status',
+                ])
+                ->with([
+                    'member:id,name,membership_plan_id',
+                    'member.membershipPlan:id,name',
+                    'trainer:id,name,specialization',
+                    'payments:id,training_session_id,amount',
+                ])
+                ->orderByDesc('session_date')
+                ->orderByDesc('session_time')
+                ->paginate(15),
+        ]);
+    }
 
     public function create(): Response
     {

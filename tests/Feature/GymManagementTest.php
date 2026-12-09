@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\Member;
 use App\Models\MembershipPlan;
+use App\Models\SessionPayment;
 use App\Models\Trainer;
 use App\Models\User;
 use App\Services\GymService;
@@ -121,6 +122,12 @@ class GymManagementTest extends TestCase
     {
         $this->actingAs(User::factory()->create());
 
+        $this->get(route('membership-plans.index'))->assertInertia(
+            fn (Assert $page) => $page->component('gym/plans/index')
+        );
+        $this->get(route('membership-plans.create'))->assertInertia(
+            fn (Assert $page) => $page->component('gym/plans/form')
+        );
         $this->get(route('members.index'))->assertInertia(
             fn (Assert $page) => $page->component('gym/members/index')
         );
@@ -157,6 +164,26 @@ class GymManagementTest extends TestCase
                 ->where('members.current_page', 2)
                 ->where('members.last_page', 2)
                 ->has('members.data', 1)
+        );
+    }
+
+    public function test_training_session_index_includes_payment_amounts(): void
+    {
+        $plan = $this->createPlan();
+        $member = $this->createMember($plan);
+        $trainer = $this->createTrainer();
+        $session = app(GymService::class)->createTrainingSession($this->sessionData($member, $trainer));
+        SessionPayment::query()->create([
+            'training_session_id' => $session->id,
+            'amount' => 25,
+            'payment_method' => 'cash',
+        ]);
+        $this->actingAs(User::factory()->create());
+
+        $this->get(route('training-sessions.index'))->assertInertia(
+            fn (Assert $page) => $page
+                ->component('gym/sessions/index')
+                ->where('sessions.data.0.payments.0.amount', '25.00')
         );
     }
 
