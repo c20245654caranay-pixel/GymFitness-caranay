@@ -13,11 +13,33 @@ type Trainer = {
     is_active: boolean;
 };
 
+type FullName = {
+    id: number;
+    name: string;
+};
+
+const specializations = [
+    'Strength training',
+    'Cardio and conditioning',
+    'Personal training',
+    'Weight loss',
+    'Flexibility and mobility',
+    'Group fitness',
+];
+
 const fieldClass = 'mt-1 block w-full rounded-md border border-input bg-background px-3 py-2 text-sm';
 
-export default function TrainerForm({ trainer }: { trainer: Trainer | null }) {
+export default function TrainerForm({
+    trainer,
+    fullNames,
+    nextTrainerCode,
+}: {
+    trainer: Trainer | null;
+    fullNames: FullName[];
+    nextTrainerCode: string;
+}) {
     const form = useForm({
-        trainer_code: trainer?.trainer_code ?? '',
+        trainer_code: trainer?.trainer_code ?? nextTrainerCode,
         name: trainer?.name ?? '',
         specialization: trainer?.specialization ?? '',
         is_active: trainer?.is_active ?? true,
@@ -46,17 +68,47 @@ export default function TrainerForm({ trainer }: { trainer: Trainer | null }) {
                 <form className="space-y-5 rounded-lg border p-6" onSubmit={submit}>
                     <label className="block text-sm font-medium">
                         Trainer code
-                        <input className={fieldClass} required value={form.data.trainer_code} onChange={(event) => form.setData('trainer_code', event.target.value)} placeholder="e.g. T-001" />
+                        <input className={fieldClass} required readOnly value={form.data.trainer_code} />
                         {form.errors.trainer_code && <span className="text-sm text-destructive">{form.errors.trainer_code}</span>}
                     </label>
                     <label className="block text-sm font-medium">
                         Full name
-                        <input className={fieldClass} required value={form.data.name} onChange={(event) => form.setData('name', event.target.value)} placeholder="Trainer name" />
+                        <select
+                            className={fieldClass}
+                            required
+                            value={form.data.name}
+                            onChange={(event) => form.setData('name', event.target.value)}
+                        >
+                            <option value="" disabled>Select a full name</option>
+                            {fullNames.map((fullName) => (
+                                <option key={fullName.id} value={fullName.name}>
+                                    {fullName.name}
+                                </option>
+                            ))}
+                            {trainer && !fullNames.some((fullName) => fullName.name === trainer.name) && (
+                                <option value={trainer.name}>{trainer.name}</option>
+                            )}
+                        </select>
                         {form.errors.name && <span className="text-sm text-destructive">{form.errors.name}</span>}
                     </label>
                     <label className="block text-sm font-medium">
                         Specialization
-                        <input className={fieldClass} required value={form.data.specialization} onChange={(event) => form.setData('specialization', event.target.value)} placeholder="e.g. Strength training" />
+                        <select
+                            className={fieldClass}
+                            required
+                            value={form.data.specialization}
+                            onChange={(event) => form.setData('specialization', event.target.value)}
+                        >
+                            <option value="" disabled>Select a specialization</option>
+                            {specializations.map((specialization) => (
+                                <option key={specialization} value={specialization}>
+                                    {specialization}
+                                </option>
+                            ))}
+                            {trainer && !specializations.includes(trainer.specialization) && (
+                                <option value={trainer.specialization}>{trainer.specialization}</option>
+                            )}
+                        </select>
                         {form.errors.specialization && <span className="text-sm text-destructive">{form.errors.specialization}</span>}
                     </label>
                     <div className="flex items-center gap-3 rounded-md border p-4">

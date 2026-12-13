@@ -5,12 +5,16 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreTrainerRequest;
 use App\Http\Requests\UpdateTrainerRequest;
 use App\Models\Trainer;
+use App\Models\User;
+use App\Services\GymService;
 use Illuminate\Http\RedirectResponse;
 use Inertia\Inertia;
 use Inertia\Response;
 
 class TrainerController extends Controller
 {
+    public function __construct(private readonly GymService $gymService) {}
+
     public function index(): Response
     {
         $trainers = Trainer::query()
@@ -28,6 +32,10 @@ class TrainerController extends Controller
     {
         return Inertia::render('gym/trainers/form', [
             'trainer' => null,
+            'nextTrainerCode' => $this->gymService->nextTrainerCode(),
+            'fullNames' => User::query()
+                ->orderBy('name')
+                ->get(['id', 'name']),
         ]);
     }
 
@@ -42,6 +50,10 @@ class TrainerController extends Controller
     {
         return Inertia::render('gym/trainers/form', [
             'trainer' => Trainer::query()->findOrFail($id),
+            'nextTrainerCode' => $this->gymService->nextTrainerCode(),
+            'fullNames' => User::query()
+                ->orderBy('name')
+                ->get(['id', 'name']),
         ]);
     }
 

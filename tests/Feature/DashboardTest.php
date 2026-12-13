@@ -29,6 +29,14 @@ class DashboardTest extends TestCase
         $this->get('/dashboard')->assertOk();
     }
 
+    public function test_legacy_admin_urls_redirect_to_gym_pages()
+    {
+        $this->actingAs(User::factory()->create());
+
+        $this->get('/admin')->assertRedirect('/dashboard');
+        $this->get('/admin/create')->assertRedirect('/members/create');
+    }
+
     public function test_dashboard_displays_gym_statistics_and_upcoming_sessions()
     {
         Carbon::setTestNow('2026-11-09 10:00:00');

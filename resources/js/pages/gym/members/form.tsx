@@ -17,9 +17,9 @@ type Member = {
 
 const fieldClass = 'mt-1 block w-full rounded-md border border-input bg-background px-3 py-2 text-sm';
 
-export default function MemberForm({ member, membershipPlans }: { member: Member | null; membershipPlans: Plan[] }) {
+export default function MemberForm({ member, membershipPlans, nextMemberCode }: { member: Member | null; membershipPlans: Plan[]; nextMemberCode?: string }) {
     const form = useForm({
-        member_code: member?.member_code ?? '',
+        member_code: member?.member_code ?? nextMemberCode ?? '',
         name: member?.name ?? '',
         email: member?.email ?? '',
         phone: member?.phone ?? '',
@@ -46,7 +46,12 @@ export default function MemberForm({ member, membershipPlans }: { member: Member
                 <form className="space-y-4 rounded-lg border p-6" onSubmit={submit}>
                     <label className="block text-sm font-medium">
                         Member code
-                        <input className={fieldClass} value={form.data.member_code} onChange={(event) => form.setData('member_code', event.target.value)} />
+                        <input
+                            className={`${fieldClass} cursor-not-allowed opacity-70`}
+                            required
+                            readOnly
+                            value={form.data.member_code}
+                        />
                         {form.errors.member_code && <span className="text-sm text-destructive">{form.errors.member_code}</span>}
                     </label>
                     <label className="block text-sm font-medium">
@@ -61,7 +66,16 @@ export default function MemberForm({ member, membershipPlans }: { member: Member
                     </label>
                     <label className="block text-sm font-medium">
                         Phone
-                        <input className={fieldClass} value={form.data.phone} onChange={(event) => form.setData('phone', event.target.value)} />
+                        <input
+                            className={fieldClass}
+                            type="tel"
+                            inputMode="numeric"
+                            pattern="[0-9]{11}"
+                            maxLength={11}
+                            placeholder="09171234567"
+                            value={form.data.phone}
+                            onChange={(event) => form.setData('phone', event.target.value.replace(/\D/g, '').slice(0, 11))}
+                        />
                         {form.errors.phone && <span className="text-sm text-destructive">{form.errors.phone}</span>}
                     </label>
                     <div className="block text-sm font-medium">

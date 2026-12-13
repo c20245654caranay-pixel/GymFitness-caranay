@@ -40,6 +40,7 @@ class MemberController extends Controller
     {
         return Inertia::render('gym/members/form', [
             'member' => null,
+            'nextMemberCode' => $this->gymService->nextMemberCode(),
             'membershipPlans' => MembershipPlan::query()
                 ->where('is_active', true)
                 ->orderBy('name')

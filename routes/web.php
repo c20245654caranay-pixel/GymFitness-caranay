@@ -14,6 +14,8 @@ Route::get('/', function () {
 
 Route::middleware(['auth'])->group(function () {
     Route::get('dashboard', DashboardController::class)->name('dashboard');
+    Route::redirect('admin', 'dashboard');
+    Route::redirect('admin/create', 'members/create');
 
     Route::get('members', [MemberController::class, 'index'])->name('members.index');
     Route::get('members/create', [MemberController::class, 'create'])->name('members.create');

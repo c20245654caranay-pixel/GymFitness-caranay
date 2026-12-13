@@ -25,7 +25,7 @@ class GymManagementTest extends TestCase
             'member_code' => ' M-100 ',
             'name' => '<b>jANE DOE</b>',
             'email' => ' JANE@example.com ',
-            'phone' => '+1 (555) 010-1200',
+            'phone' => '09171234567',
             'membership_plan_id' => $plan->id,
         ])->assertRedirect(route('members.index'));
 
@@ -33,9 +33,66 @@ class GymManagementTest extends TestCase
             'member_code' => 'M-100',
             'name' => 'Jane Doe',
             'email' => 'jane@example.com',
-            'phone' => '+15550101200',
+            'phone' => '09171234567',
             'membership_plan_id' => $plan->id,
         ]);
+    }
+
+    public function test_member_creation_page_uses_the_next_sequential_member_code(): void
+    {
+        $this->actingAs(User::factory()->create());
+        $plan = $this->createPlan();
+
+        app(GymService::class)->createMember([
+            'member_code' => 'M-007',
+            'name' => 'Sequential Member',
+            'email' => null,
+            'phone' => null,
+            'membership_plan_id' => $plan->id,
+        ]);
+
+        $this->get(route('members.create'))
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('gym/members/form')
+                ->where('nextMemberCode', 'M-008'));
+    }
+
+    public function test_trainer_creation_page_uses_the_next_sequential_trainer_code(): void
+    {
+        $this->actingAs(User::factory()->create());
+        Trainer::query()->create([
+            'trainer_code' => 'T-007',
+            'name' => 'Existing Trainer',
+            'specialization' => 'Strength training',
+            'is_active' => true,
+        ]);
+
+        $this->get(route('trainers.create'))
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('gym/trainers/form')
+                ->where('nextTrainerCode', 'T-008'));
+    }
+
+    public function test_member_phone_must_contain_exactly_11_digits(): void
+    {
+        $this->actingAs(User::factory()->create());
+        $plan = $this->createPlan();
+
+        $this->post(route('members.store'), [
+            'member_code' => 'M-101',
+            'name' => 'Short Number',
+            'email' => null,
+            'phone' => '0917123456',
+            'membership_plan_id' => $plan->id,
+        ])->assertSessionHasErrors('phone');
+
+        $this->post(route('members.store'), [
+            'member_code' => 'M-102',
+            'name' => 'Long Number',
+            'email' => null,
+            'phone' => '091712345678',
+            'membership_plan_id' => $plan->id,
+        ])->assertSessionHasErrors('phone');
     }
 
     public function test_member_can_be_updated_without_rejecting_its_existing_unique_values(): void

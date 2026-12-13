@@ -13,6 +13,36 @@ use Illuminate\Support\Str;
 
 class GymService
 {
+    public function nextMemberCode(): string
+    {
+        $highest = 0;
+
+        Member::query()
+            ->pluck('member_code')
+            ->each(function (string $code) use (&$highest) {
+                if (preg_match('/^M-(\d+)$/', $code, $matches)) {
+                    $highest = max($highest, (int) $matches[1]);
+                }
+            });
+
+        return 'M-'.str_pad((string) ($highest + 1), 3, '0', STR_PAD_LEFT);
+    }
+
+    public function nextTrainerCode(): string
+    {
+        $highest = 0;
+
+        Trainer::query()
+            ->pluck('trainer_code')
+            ->each(function (string $code) use (&$highest) {
+                if (preg_match('/^T-(\d+)$/', $code, $matches)) {
+                    $highest = max($highest, (int) $matches[1]);
+                }
+            });
+
+        return 'T-'.str_pad((string) ($highest + 1), 3, '0', STR_PAD_LEFT);
+    }
+
     public function createMember(array $attributes): Member
     {
         return DB::transaction(fn () => Member::create($this->sanitizeMember($attributes)));
